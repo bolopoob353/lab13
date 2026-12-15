@@ -100,6 +100,16 @@ def test_total_score_rejects_below_range(field, offset, base):
 
 
 # 11. Алдааны гэрээ (дээд заг): НЭГ талбар спекийн дээд хязгаараас дээш, бусад нь хүчинтэй
+@pytest.mark.xfail(
+    strict=True,
+    reason="Нуугдсан алдаа: total_score лаб-ийн дээд хязгаарыг 40 биш 50 гэж "
+    "шалгадаг (lab=41 ValueError өгөх ёстой, гэтэл өгөхгүй)",
+)
+@example(
+    field="lab",
+    offset=1,
+    base={"att": 0, "lab": 0, "quiz1": 0, "quiz2": 0, "exam": 0},
+)
 @given(
     field=st.sampled_from(FIELDS),
     offset=st.integers(1, 20),

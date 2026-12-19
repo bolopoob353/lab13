@@ -145,3 +145,50 @@ class TestTotalScore:
     def test_out_of_range_raises_value_error(self, att, lab, quiz1, quiz2, exam):
         with pytest.raises(ValueError):
             calc.total_score(att, lab, quiz1, quiz2, exam)
+class TestAdditional:
+ @pytest.mark.parametrize(
+     ("score", "expected"),
+     [
+         (89.999, "B"),
+         (79.999, "C"),
+         (69.999, "D"),
+         (59.999, "F"),
+     ],
+ )
+ def test_letter_grade_near_upper_bounds(self, score, expected):
+     assert calc.letter_grade(score) == expected
+
+ @pytest.mark.parametrize(
+     ("scores", "expected"),
+     [
+         ([91.5, 82.0, 74.5, 63.0, 12.0], 2.0),  # AI алдсан: (4+3+2+1+0)/5 = 2.0, анх 2.2
+         ([99.9, 80.0, 70.1, 60.0, 59.9, 90.0], 14 / 6),  # AI алдсан: (4+3+2+1+0+4)/6, анх 2.5
+     ],
+ )
+ def test_gpa_mixed_scores(self, scores, expected):
+     assert calc.gpa(scores) == pytest.approx(expected)
+
+ @pytest.mark.parametrize(
+     ("gpa_val", "credits", "has_violation", "expected"),
+     [
+         (4.0, 20, True, 0),
+         (3.4, 12, True, 0),
+         (3.0, 5, True, 0),
+     ],
+ )
+ def test_scholarship_violation_overrides_all_tiers(
+     self, gpa_val, credits, has_violation, expected
+ ):
+     assert calc.scholarship(gpa_val, credits, has_violation) == expected
+
+ @pytest.mark.parametrize(
+     ("att", "lab", "quiz1", "quiz2", "exam", "expected"),
+     [
+         (8.5, 32.0, 7.5, 9.0, 24.5, 81.5),  # AI алдсан: нийлбэр 81.5, анх 91.5
+         (6.0, 25.5, 4.0, 6.5, 18.0, 60.0),
+     ],
+ )
+ def test_total_score_exact_sum(self, att, lab, quiz1, quiz2, exam, expected):
+     result = calc.total_score(att, lab, quiz1, quiz2, exam)
+     assert result == pytest.approx(expected)
+     assert 0 <= result <= 100

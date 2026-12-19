@@ -1,0 +1,72 @@
+........................................................xxx..........FF. [ 94%]
+..F.                                                                     [100%]
+=================================== FAILURES ===================================
+______________ TestAdditional.test_gpa_mixed_scores[scores0-2.2] _______________
+
+self = <tests_ai2.test_calc.TestAdditional object at 0x7208de935b50>
+scores = [91.5, 82.0, 74.5, 63.0, 12.0], expected = 2.2
+
+    @pytest.mark.parametrize(
+        ("scores", "expected"),
+        [
+            ([91.5, 82.0, 74.5, 63.0, 12.0], 2.2),
+            ([99.9, 80.0, 70.1, 60.0, 59.9, 90.0], 2.5),
+        ],
+    )
+    def test_gpa_mixed_scores(self, scores, expected):
+>       assert calc.gpa(scores) == pytest.approx(expected)
+E       assert 2.0 == 2.2 ± 2.2e-06
+E         
+E         comparison failed
+E         Obtained: 2.0
+E         Expected: 2.2 ± 2.2e-06
+
+tests_ai2/test_calc.py:169: AssertionError
+______________ TestAdditional.test_gpa_mixed_scores[scores1-2.5] _______________
+
+self = <tests_ai2.test_calc.TestAdditional object at 0x7208de8f7f00>
+scores = [99.9, 80.0, 70.1, 60.0, 59.9, 90.0], expected = 2.5
+
+    @pytest.mark.parametrize(
+        ("scores", "expected"),
+        [
+            ([91.5, 82.0, 74.5, 63.0, 12.0], 2.2),
+            ([99.9, 80.0, 70.1, 60.0, 59.9, 90.0], 2.5),
+        ],
+    )
+    def test_gpa_mixed_scores(self, scores, expected):
+>       assert calc.gpa(scores) == pytest.approx(expected)
+E       assert 2.3333333333333335 == 2.5 ± 2.5e-06
+E         
+E         comparison failed
+E         Obtained: 2.3333333333333335
+E         Expected: 2.5 ± 2.5e-06
+
+tests_ai2/test_calc.py:169: AssertionError
+____ TestAdditional.test_total_score_exact_sum[8.5-32.0-7.5-9.0-24.5-91.5] _____
+
+self = <tests_ai2.test_calc.TestAdditional object at 0x7208de9134d0>, att = 8.5
+lab = 32.0, quiz1 = 7.5, quiz2 = 9.0, exam = 24.5, expected = 91.5
+
+    @pytest.mark.parametrize(
+        ("att", "lab", "quiz1", "quiz2", "exam", "expected"),
+        [
+            (8.5, 32.0, 7.5, 9.0, 24.5, 91.5),
+            (6.0, 25.5, 4.0, 6.5, 18.0, 60.0),
+        ],
+    )
+    def test_total_score_exact_sum(self, att, lab, quiz1, quiz2, exam, expected):
+        result = calc.total_score(att, lab, quiz1, quiz2, exam)
+>       assert result == pytest.approx(expected)
+E       assert 81.5 == 91.5 ± 9.2e-05
+E         
+E         comparison failed
+E         Obtained: 81.5
+E         Expected: 91.5 ± 9.2e-05
+
+tests_ai2/test_calc.py:193: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::TestAdditional::test_gpa_mixed_scores[scores0-2.2]
+FAILED tests_ai2/test_calc.py::TestAdditional::test_gpa_mixed_scores[scores1-2.5]
+FAILED tests_ai2/test_calc.py::TestAdditional::test_total_score_exact_sum[8.5-32.0-7.5-9.0-24.5-91.5]
+3 failed, 70 passed, 3 xfailed in 0.65s

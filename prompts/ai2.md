@@ -1,7 +1,7 @@
-# AI 2: НЭР_ЗАГВАР_ЭНД
+# AI 2: 
 
 - AI:Gemini ai
-- Загвар: 
+- Загвар: gemini
 - Огноо: 2026-12-20
 
 ## Prompt
@@ -230,3 +230,9 @@ class TestTotalScore:
     def test_out_of_range_raises_value_error(self, att, lab, quiz1, quiz2, exam):
         with pytest.raises(ValueError):
             calc.total_score(att, lab, quiz1, quiz2, exam)
+            
+## Засвар
+
+Эхний ажиллуулалт: 4 failed, 61 passed (results/pytest-ai2-before.txt),
+Line 100.0%, Branch 100.0% (results/cov-ai2-before.json). Унасан тестийн
+ангилал README-д.

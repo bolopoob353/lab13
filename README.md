@@ -205,3 +205,29 @@ cov-ai1-before.json). Иймээс Claude-д дутуу мөр заахын ор
 спекээс гаргаж чадсан. Спекгүйгээр AI зөвхөн кодыг уншиж `lab > 50`-г
 "зөв" гэж үзэх байсан, яг Pynguin шиг одоогийн зан төлөвийг баталгаажуулах
 байсан.
+
+
+### AI 2: Gemini
+
+Prompt ба бүртгэл: prompts/ai2.md. Тест: tests_ai2/test_calc.py (class-аар
+бүлэглэсэн, parametrize). AI-д calc.py-г спецификацитай нь өгсөн.
+
+Эхний ажиллуулалт (results/pytest-ai2-before.txt, cov-ai2-before.json):
+65 тест, 4 failed, 61 passed; Line 100.0%, Branch 100.0%.
+
+#### Улаан тестүүдийн ангилал
+
+| Тест | Алдааны мөр | Аль нь буруу | Юу хийсэн |
+|---|---|---|---|
+| TestGpa::test_valid_gpa[scores5-2.4] | tests_ai2/test_calc.py:42 (хүлээлт 2.4) | AI (hallucination): [95,85,75,65,50] нь 4+3+2+1+0=10, 10/5=2.0 | хүлээлтийг 2.4-өөс 2.0 болгож ЗАСАВ |
+| TestTotalScore::test_out_of_range_raises_value_error[5-40.01-5-5-15] | calc.py:62 `lab > 50` | КОД (спек: лаб 0-40) | устгаагүй, xfail(strict=True) |
+| TestTotalScore::test_out_of_range_raises_value_error[5-41-5-5-15] | calc.py:62 `lab > 50` | КОД | устгаагүй, xfail(strict=True) |
+| TestTotalScore::test_out_of_range_raises_value_error[5-50-5-5-15] | calc.py:62 `lab > 50` | КОД (50 нь кодын өөрийн дээд хязгаар) | устгаагүй, xfail(strict=True) |
+
+Засвартай үр дүн: 62 passed, 3 xfailed.
+
+Hallucination-ы жишээ: Gemini голчийн нийлбэрийг буруу тооцож 2.4 гэж
+бичсэн (зөв нь 2.0). Хүлээлтийг calc.py-ийн кодоос бус өөрийн тооцооноос
+гаргасан тул код түүнтэй таарсангүй. Энэ нь LLM-ийн тооцооны алдаа: тест
+нь утга учиртай харагдах боловч нэг тоо буруу байсан.
+

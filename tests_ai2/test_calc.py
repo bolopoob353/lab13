@@ -3,6 +3,13 @@ import pytest
 
 import calc
 
+# Нуугдсан алдаа: calc.py лабыг 40 биш 50 гэж шалгадаг (calc.py:62).
+# Эдгээр тест спекийг зөв баримталсан (код буруу) тул УСТГАХГҮЙ, xfail тавина.
+LAB_BUG = pytest.mark.xfail(
+    strict=True,
+    reason="calc.py: lab > 50 гэж шалгадаг, спек lab 0-40 (lab > 40 ValueError өгөх ёстой)",
+)
+
 
 class TestLetterGrade:
     @pytest.mark.parametrize(
@@ -39,7 +46,7 @@ class TestGpa:
             ([75], 2.0),
             ([65], 1.0),
             ([0], 0.0),
-            ([95, 85, 75, 65, 50], 2.4),
+            ([95, 85, 75, 65, 50], 2.0),  # AI алдсан: (4+3+2+1+0)/5 = 2.0, анх 2.4 гэж бичсэн
             ([90, 90, 90], 4.0),
         ],
     )
@@ -124,9 +131,9 @@ class TestTotalScore:
             (-1, 20, 5, 5, 15),      # att < 0
             (11, 20, 5, 5, 15),      # att > 10
             (5, -1, 5, 5, 15),       # lab < 0
-            (5, 40.01, 5, 5, 15),    # lab > 40 (oracle)
-            (5, 41, 5, 5, 15),       # lab > 40 (oracle)
-            (5, 50, 5, 5, 15),       # lab > 50 (code bug)
+            pytest.param(5, 40.01, 5, 5, 15, marks=LAB_BUG),    # lab > 40 (oracle)
+            pytest.param(5, 41, 5, 5, 15, marks=LAB_BUG),       # lab > 40 (oracle)
+            pytest.param(5, 50, 5, 5, 15, marks=LAB_BUG),       # lab > 50 (code bug)
             (5, 20, -1, 5, 15),      # quiz1 < 0
             (5, 20, 10.1, 5, 15),    # quiz1 > 10
             (5, 20, 5, -0.1, 15),    # quiz2 < 0
